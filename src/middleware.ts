@@ -29,5 +29,6 @@ export default auth((req) => {
 });
 
 export const config = {
-  matcher: ["/admin/:path*", "/library/:path*", "/settings/:path*"],
+  runtime: "nodejs",
+  matcher: ["/admin/:path*", "/profile/:path*", "/library/:path*"],
 };
