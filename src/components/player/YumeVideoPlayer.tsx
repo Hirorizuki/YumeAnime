@@ -73,6 +73,7 @@ export function YumeVideoPlayer({
       hls.attachMedia(video);
     } else {
       video.src = activeSource.url;
+      video.load();
       if (initialProgressSec > 5) {
         video.currentTime = initialProgressSec;
       }
@@ -175,6 +176,7 @@ export function YumeVideoPlayer({
         {activeSource.type === "EMBED" ? (
           <iframe
             src={activeSource.url}
+            referrerPolicy="no-referrer"
             className="h-full w-full border-0"
             allowFullScreen
             allow="autoplay; fullscreen; encrypted-media"
@@ -184,6 +186,8 @@ export function YumeVideoPlayer({
             <video
               ref={videoRef}
               playsInline
+              preload="metadata"
+              referrerPolicy="no-referrer"
               onClick={isLocked ? undefined : togglePlay}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
@@ -212,7 +216,7 @@ export function YumeVideoPlayer({
                 <Lock className="h-4 w-4" /> Unlock
               </button>
             ) : (
-              /* Custom Overlay Controls (Adaptasi Referensi Player Screen) */
+              /* Custom Overlay Controls */
               <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/90 via-transparent to-black/50 p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 <div className="flex justify-end">
                   <button
@@ -298,7 +302,7 @@ export function YumeVideoPlayer({
         )}
       </div>
 
-      {/* Player Control Card: Server/Quality, Subtitle, Speed, Auto Next (Persis Referensi) */}
+      {/* Player Control Card: Server/Quality, Subtitle, Speed, Auto Next */}
       <div className="mt-4 rounded-2xl border border-[#232334] bg-[#12121B] p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {/* Server / Quality */}
