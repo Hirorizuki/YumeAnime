@@ -187,7 +187,6 @@ export function YumeVideoPlayer({
               ref={videoRef}
               playsInline
               preload="metadata"
-              referrerPolicy="no-referrer"
               onClick={isLocked ? undefined : togglePlay}
               onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
               onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
